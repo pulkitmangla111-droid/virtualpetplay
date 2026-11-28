@@ -47,3 +47,31 @@ The current pet model is a procedural Three.js character with species-specific f
 - Never put a Supabase service-role key or AI provider secret in a `NEXT_PUBLIC_*` variable or browser code.
 - Original pet photos are stored in the private `pet-photos` bucket.
 - User-scoped tables use RLS. Pet stats are updated through the `pet_action` RPC rather than direct client updates.
+
+
+## Deploy to GitHub Pages
+
+This repository is configured for a static GitHub Pages deployment at:
+
+`https://pulkitmangla111-droid.github.io/virtualpetplay/`
+
+The `.github/workflows/ci.yml` workflow builds the static export and deploys it automatically whenever changes are pushed to `main`. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source if it is not already selected.
+
+### Supabase configuration for the deployed site
+
+GitHub Pages cannot run Next.js server functions, API routes or middleware. PetDex therefore uses the browser-side Supabase client for hosted authentication and database access. To enable those features, add these repository Actions secrets under **Settings → Secrets and variables → Actions**:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+Then rerun the **PetDex GitHub Pages** workflow. These are the Supabase project URL and public anon/publishable key only. Never add a service-role key or AI provider secret to GitHub Pages or any `NEXT_PUBLIC_*` variable.
+
+In Supabase Authentication, add the deployed URL to the allowed site URL / redirect URL list. Also apply the SQL migrations in `supabase/migrations` and verify the storage bucket policies and table RLS policies.
+
+Without those Supabase secrets, the static site can still build and render, but account, database, upload and community features will not be connected. Photo-to-AI character generation additionally requires the separate `generate-character` Edge Function and a server-side AI provider secret.
+
+### Static hosting constraints
+
+- Pet profile detail pages use `/pet?id=<pet-id>` because GitHub Pages cannot generate arbitrary server-side dynamic routes.
+- The 3D viewer and local pet customization run in the browser and remain part of the static export.
+- Any future server-only API route, middleware dependency or server action must be moved to an external backend (such as Supabase Edge Functions) before it can work on GitHub Pages.
