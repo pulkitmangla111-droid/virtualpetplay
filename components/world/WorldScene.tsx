@@ -5,7 +5,7 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Sky, Cloud as DreiCloud } from '@react-three/drei';
 import Pet3DModel from '@/components/pets/Pet3DModel';
 import type { PetAppearance, Species } from '@/lib/types';
-import type { WorldLocation } from './page';
+type WorldLocation = 'home' | 'park' | 'garden' | 'playArea' | 'adventure';
 
 const LOCATION_THEMES: Record<WorldLocation, { sky: string; ground: string; prop: string; accent: string }> = {
   home: { sky: '#cfe8f7', ground: '#a3d9a5', prop: '#f4a261', accent: '#e76f51' },
