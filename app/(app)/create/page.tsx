@@ -171,8 +171,8 @@ export default function CreatePetPage() {
         <h1 className="font-display text-3xl font-bold mt-4">{name} is ready!</h1>
         <p className="text-muted-foreground mt-2">Your pet has been saved to My PetDex.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button asChild><a href={`/pet?id=${encodeURIComponent(savedPetId)}`}>View pet profile</a></Button>
-          <Button variant="outline" asChild><a href="/world">Play in the virtual world</a></Button>
+          <Button asChild><Link href={`/pet?id=${encodeURIComponent(savedPetId)}`}>View pet profile</Link></Button>
+          <Button variant="outline" asChild><Link href="/world">Play in the virtual world</Link></Button>
           <Button variant="ghost" onClick={() => { setSavedPetId(null); setStep(1); setPhoto(null); setName(''); setCharacterUrl(null); setAppearance(null); }}>
             Create another pet
           </Button>
