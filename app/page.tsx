@@ -1,11 +1,9 @@
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import Logo from '@/components/brand/Logo';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight, Camera, ShieldCheck, Heart, Sparkles, Wand2, Palette, Gamepad2, Users, Globe2, PawPrint, Star, Play } from 'lucide-react';
 
-const HeroPetShowcase = dynamic(() => import('@/components/pets/HeroPetShowcase'), { ssr: false });
 
 const steps = [
   { icon: Camera, title: 'Add your pet photo', body: 'Start with a photo and tell PetDex a little about your companion.' },
@@ -55,7 +53,7 @@ export default function LandingPage() {
               Turn the pet you love into an animated 3D companion. Customize their look, care for them and explore a little world made just for them.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" asChild className="h-13 rounded-full bg-emerald-800 px-7 text-base text-white shadow-xl shadow-emerald-900/20 hover:bg-emerald-700">
+              <Button size="lg" asChild className="h-12 rounded-full bg-emerald-800 px-7 text-base text-white shadow-xl shadow-emerald-900/20 hover:bg-emerald-700">
                 <Link href="/signup">Create your pet <ArrowRight className="ml-2 h-5 w-5" /></Link>
               </Button>
               <Button size="lg" variant="outline" asChild className="h-13 rounded-full border-emerald-900/15 bg-white/80 px-7 text-base hover:bg-white">
