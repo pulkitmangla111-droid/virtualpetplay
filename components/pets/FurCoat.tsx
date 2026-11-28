@@ -36,7 +36,7 @@ export default function FurCoat({ center, radii, color, count = 420 }: Props) {
     mesh.current.instanceMatrix.needsUpdate = true;
   }, [transforms]);
 
-  return <instancedMesh ref={mesh} args={[null, null, count]} frustumCulled={false}>
+  return <instancedMesh ref={mesh} args={[undefined, undefined, count]} frustumCulled={false}>
     <coneGeometry args={[1, 1, 3]} />
     <meshStandardMaterial color={color} roughness={1} />
   </instancedMesh>;
