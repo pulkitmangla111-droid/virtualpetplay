@@ -8,6 +8,7 @@ const corsHeaders = {
 
 const styles: Record<string, string> = {
   realistic: "a polished, lifelike 3D character render",
+  anime: "a charming anime-inspired pet character with expressive eyes and clean cel shading",
   cartoon: "a charming high-quality cartoon character",
   game3d: "a premium stylized 3D video-game companion",
   plush: "a soft, adorable plush toy character with visible fabric texture",
@@ -16,7 +17,7 @@ const styles: Record<string, string> = {
 
 const speciesNames: Record<string, string> = {
   dog: "dog", cat: "cat", rabbit: "rabbit", bird: "bird",
-  hamster: "hamster", guinea_pig: "guinea pig", turtle: "turtle", fish: "fish",
+  hamster: "hamster", guinea_pig: "guinea pig", turtle: "turtle", fish: "fish", other: "pet animal",
 };
 
 Deno.serve(async (req: Request) => {
