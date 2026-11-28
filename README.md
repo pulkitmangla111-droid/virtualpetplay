@@ -21,12 +21,13 @@ PetDex is a Next.js app for creating a digital companion from a pet profile, cus
 6. Start the app: `npm run dev`.
 7. Verify with `npm run typecheck` and `npm run build`.
 
-## Supabase setup still required
+## Supabase project
 
-- Create a Supabase project and set the two public environment variables.
-- Apply all three migrations in `supabase/migrations`. They create the database tables, RLS policies, pet-care RPC, achievement triggers and storage buckets.
-- In Supabase Authentication, configure the allowed site URL and redirect URLs for local development and the deployed domain.
-- The photo-to-AI character endpoint is implemented at `supabase/functions/generate-character/index.ts`. Deploy it to your Supabase project and set the server-side `OPENAI_API_KEY` secret. It uses the OpenAI image-edit endpoint; API usage may incur charges. Manual appearance design and the local 3D model do not require an AI key.
+The live PetDex project is connected to this repository. Its core schema, social schema, compatibility migrations, private original-photo bucket, public character-image bucket, and `generate-character` Edge Function have been deployed.
+
+For a fresh environment, apply every SQL migration in `supabase/migrations` in timestamp order. The compatibility migrations preserve the existing database while exposing the column names expected by the web client.
+
+One manual step remains for photo-faithful AI recreation: add a new provider key directly in Supabase **Project Settings → Edge Functions → Secrets** with the name `OPENAI_API_KEY`. Never place that secret in GitHub, source code, or a `NEXT_PUBLIC_*` variable. AI image generation can incur provider charges; manual 3D pet creation does not require this secret.
 
 ## Current product areas
 
@@ -68,7 +69,7 @@ Then rerun the **PetDex GitHub Pages** workflow. These are the Supabase project 
 
 In Supabase Authentication, add the deployed URL to the allowed site URL / redirect URL list. Also apply the SQL migrations in `supabase/migrations` and verify the storage bucket policies and table RLS policies.
 
-Without those Supabase secrets, the static site can still build and render, but account, database, upload and community features will not be connected. Photo-to-AI character generation additionally requires the separate `generate-character` Edge Function and a server-side AI provider secret.
+The public Supabase URL and publishable key are currently supplied to the Pages build workflow. The deployed site can therefore connect to the database and authentication. Photo-to-AI character generation additionally requires the server-side `OPENAI_API_KEY` secret in Supabase.
 
 ### Static hosting constraints
 
