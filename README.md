@@ -25,7 +25,7 @@ PetDex is a Next.js app for creating a digital companion from a pet profile, cus
 
 The live PetDex project is connected to this repository. Its core schema, social schema, compatibility migrations, private original-photo bucket, public character-image bucket, and `generate-character` Edge Function have been deployed.
 
-For a fresh environment, apply every SQL migration in `supabase/migrations` in timestamp order. The compatibility migrations preserve the existing database while exposing the column names expected by the web client.
+The compatibility migrations in this repository were applied to the existing PetDex project after checking its actual schema. They are not a generic blank-project bootstrap; review the baseline schema before applying them to a different Supabase project.
 
 One manual step remains for photo-faithful AI recreation: add a new provider key directly in Supabase **Project Settings → Edge Functions → Secrets** with the name `OPENAI_API_KEY`. Never place that secret in GitHub, source code, or a `NEXT_PUBLIC_*` variable. AI image generation can incur provider charges; manual 3D pet creation does not require this secret.
 
