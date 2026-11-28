@@ -26,7 +26,7 @@ PetDex is a Next.js app for creating a digital companion from a pet profile, cus
 - Create a Supabase project and set the two public environment variables.
 - Apply all three migrations in `supabase/migrations`. They create the database tables, RLS policies, pet-care RPC, achievement triggers and storage buckets.
 - In Supabase Authentication, configure the allowed site URL and redirect URLs for local development and the deployed domain.
-- The photo-to-AI character endpoint called by the creator is `generate-character`. It is intentionally not treated as live until an AI provider and its secret key are supplied and the Edge Function is deployed. Manual appearance design and the local 3D model do not require an AI key.
+- The photo-to-AI character endpoint is implemented at `supabase/functions/generate-character/index.ts`. Deploy it to your Supabase project and set the server-side `OPENAI_API_KEY` secret. It uses the OpenAI image-edit endpoint; API usage may incur charges. Manual appearance design and the local 3D model do not require an AI key.
 
 ## Current product areas
 
@@ -75,3 +75,16 @@ Without those Supabase secrets, the static site can still build and render, but 
 - Pet profile detail pages use `/pet?id=<pet-id>` because GitHub Pages cannot generate arbitrary server-side dynamic routes.
 - The 3D viewer and local pet customization run in the browser and remain part of the static export.
 - Any future server-only API route, middleware dependency or server action must be moved to an external backend (such as Supabase Edge Functions) before it can work on GitHub Pages.
+
+
+### Enable AI pet recreation
+
+After creating your Supabase project and applying the database migrations:
+
+1. Install and sign in to the Supabase CLI, then link this repository to your project with `supabase link --project-ref YOUR_PROJECT_REF`.
+2. Set the provider key as a server-side Edge Function secret: `supabase secrets set OPENAI_API_KEY=YOUR_OPENAI_API_KEY`.
+3. Deploy the function: `supabase functions deploy generate-character`.
+4. Keep JWT verification enabled for this function. The app sends the signed-in user's access token.
+5. Test from **Create a Pet → Generate with AI**. If the provider rejects a request or has no available quota, the app offers its manual 3D customization path.
+
+The provider key belongs only in Supabase Edge Function secrets. Never put it in GitHub Actions secrets with a `NEXT_PUBLIC_` name, browser code, or the repository.
