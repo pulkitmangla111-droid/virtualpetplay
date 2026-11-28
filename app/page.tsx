@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Logo from '@/components/brand/Logo';
+import HeroPetShowcase from '@/components/pets/HeroPetShowcase';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight, Camera, ShieldCheck, Heart, Sparkles, Wand2, Palette, Gamepad2, Users, Globe2, PawPrint, Star, Play } from 'lucide-react';
