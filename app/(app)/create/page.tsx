@@ -39,7 +39,7 @@ export default function CreatePetPage() {
   const [personality, setPersonality] = useState('');
   const [traits, setTraits] = useState('');
   const [description, setDescription] = useState('');
-  const [style, setStyle] = useState<VisualStyle>('cartoon');
+  const [style, setStyle] = useState<VisualStyle>('realistic');
   const [appearance, setAppearance] = useState<PetAppearance | null>(null);
   const [generating, setGenerating] = useState(false);
   const [genError, setGenError] = useState<string | null>(null);
@@ -90,7 +90,7 @@ export default function CreatePetPage() {
 
   const [characterUrl, setCharacterUrl] = useState<string | null>(null);
   const [savedPetId, setSavedPetId] = useState<string | null>(null);
-  const [show3dPreview, setShow3dPreview] = useState(false);
+  const [show3dPreview, setShow3dPreview] = useState(true);
 
   const dataUrlToBlob = async (dataUrl: string): Promise<Blob> => {
     const res = await fetch(dataUrl);
