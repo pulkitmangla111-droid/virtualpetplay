@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { type PetAppearance, type Species } from '@/lib/types';
+import FurCoat from './FurCoat';
 
 function shade(hex: string, amt: number): string {
   const c = new THREE.Color(hex);
@@ -332,6 +333,7 @@ export default function Pet3DModel({ appearance, species, mood = 'idle', interac
         <sphereGeometry args={[0.42, 32, 32]} />
         <meshStandardMaterial color={body} roughness={appearance.style === 'plush' ? 1 : 0.75} />
       </mesh>
+      {appearance.style === 'realistic' && <FurCoat center={[0, -0.22, 0]} radii={[0.42, 0.344, 0.483]} color={body} count={380} />}
       {/* belly */}
       {species !== 'turtle' && species !== 'bird' && species !== 'hamster' && species !== 'guinea_pig' && (
         <mesh position={[0, -0.28, 0.28]} scale={[0.8, 0.6, 0.4]}>
@@ -344,6 +346,7 @@ export default function Pet3DModel({ appearance, species, mood = 'idle', interac
         <sphereGeometry args={[0.3, 32, 32]} />
         <meshStandardMaterial color={body} roughness={appearance.style === 'plush' ? 1 : 0.75} />
       </mesh>
+      {appearance.style === 'realistic' && <FurCoat center={[0, 0.16, 0.12]} radii={[0.3, 0.285, 0.285]} color={body} count={220} />}
       <Eyes eyeColor={appearance.eyeColor} happy={mood === 'happy'} />
       {!isBird && <Muzzle body={body} />}
       <Ears appearance={appearance} species={species} />
