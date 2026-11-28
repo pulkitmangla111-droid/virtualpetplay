@@ -324,13 +324,13 @@ export default function CreatePetPage() {
             </div>
             <div className="petdex-card p-4 text-center">
               <p className="text-sm font-medium text-muted-foreground mb-2">Virtual character</p>
-              {characterUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={characterUrl} alt="Generated character" className="rounded-xl aspect-square object-cover w-full" />
-              ) : show3dPreview ? (
+              {show3dPreview ? (
                 <div className="h-[220px] w-full">
                   <Pet3D species={species} appearance={appearance} interactive className="h-full w-full" />
                 </div>
+              ) : characterUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={characterUrl} alt="AI-generated interpretation of your pet" className="rounded-xl aspect-square object-cover w-full" />
               ) : (
                 <PetCharacter species={species} appearance={appearance} size={220} className="mx-auto" />
               )}
