@@ -28,7 +28,7 @@ export default function FurCoat({ center, radii, color, count = 420 }: Props) {
       result.push(dummy.matrix.clone());
     }
     return result;
-  }, [center, radii, count]);
+  }, [center[0], center[1], center[2], radii[0], radii[1], radii[2], count]);
 
   useEffect(() => {
     if (!mesh.current) return;
@@ -36,7 +36,7 @@ export default function FurCoat({ center, radii, color, count = 420 }: Props) {
     mesh.current.instanceMatrix.needsUpdate = true;
   }, [transforms]);
 
-  return <instancedMesh ref={mesh} args={[undefined, undefined, count]} frustumCulled={false}>
+  return <instancedMesh ref={mesh} args={[null, null, count]} frustumCulled={false}>
     <coneGeometry args={[1, 1, 3]} />
     <meshStandardMaterial color={color} roughness={1} />
   </instancedMesh>;
