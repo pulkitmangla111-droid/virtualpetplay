@@ -24,7 +24,9 @@ export default function PetProfilePage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    setId(new URLSearchParams(window.location.search).get('id') ?? '');
+    const petId = new URLSearchParams(window.location.search).get('id') ?? '';
+    setId(petId);
+    if (!petId) setBusy(false);
   }, []);
 
   useEffect(() => {
