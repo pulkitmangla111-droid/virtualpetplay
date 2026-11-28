@@ -6,7 +6,6 @@ const nextConfig = {
   ...(isGitHubPages
     ? {
         basePath: '/virtualpetplay',
-        assetPrefix: '/virtualpetplay/',
       }
     : {}),
   trailingSlash: true,
