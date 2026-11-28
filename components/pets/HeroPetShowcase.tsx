@@ -16,12 +16,17 @@ const choices: { value: Species; label: string; emoji: string }[] = [
   { value: 'rabbit', label: 'Rabbit', emoji: '🐰' },
   { value: 'bird', label: 'Bird', emoji: '🐦' },
   { value: 'hamster', label: 'Hamster', emoji: '🐹' },
+  { value: 'guinea_pig', label: 'Guinea pig', emoji: '🐾' },
+  { value: 'turtle', label: 'Turtle', emoji: '🐢' },
+  { value: 'fish', label: 'Fish', emoji: '🐠' },
 ];
 
 const styles: { value: VisualStyle; label: string }[] = [
   { value: 'realistic', label: 'Realistic' },
+  { value: 'cartoon', label: 'Cartoon' },
   { value: 'game3d', label: '3D Game' },
   { value: 'plush', label: 'Plush' },
+  { value: 'fantasy', label: 'Fantasy' },
 ];
 
 export default function HeroPetShowcase() {
@@ -29,9 +34,9 @@ export default function HeroPetShowcase() {
   const [style, setStyle] = useState<VisualStyle>('realistic');
   const appearance = useMemo(() => ({
     ...defaultAppearance(species),
-    bodyColor: species === 'cat' ? '#D6A77A' : species === 'bird' ? '#64B9E8' : species === 'hamster' ? '#D6A36C' : species === 'rabbit' ? '#E8DDD0' : '#B98255',
+    bodyColor: species === 'cat' ? '#D6A77A' : species === 'bird' ? '#64B9E8' : species === 'hamster' || species === 'guinea_pig' ? '#D6A36C' : species === 'rabbit' ? '#E8DDD0' : species === 'turtle' ? '#68B77B' : species === 'fish' ? '#F29B45' : '#B98255',
     secondaryColor: '#F8E9D7',
-    accessory: 'collar' as const,
+    accessory: species === 'fish' || species === 'turtle' || species === 'bird' ? 'none' as const : 'collar' as const,
     accessoryColor: '#F5B544',
     style,
   }), [species, style]);
