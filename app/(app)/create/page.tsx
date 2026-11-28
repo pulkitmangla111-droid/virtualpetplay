@@ -113,23 +113,15 @@ export default function CreatePetPage() {
       }
 
       if (characterUrl) {
-        try {
-          const imgRes = await fetch(characterUrl);
-          if (imgRes.ok) {
-            const cblob = await imgRes.blob();
-            const ext = cblob.type.includes('png') ? 'png' : 'jpg';
-            const p2 = `${user.id}/${Date.now()}-character.${ext}`;
-            const { error: up2 } = await supabase.storage.from('pet-characters').upload(p2, cblob, { contentType: cblob.type, upsert: false });
-            if (!up2) {
-              const { data: publicImage } = supabase.storage.from('pet-characters').getPublicUrl(p2);
-              characterUrlSaved = publicImage.publicUrl;
-            } else {
-              throw new Error(up2.message);
-            }
-          }
-        } catch {
-          // keep remote url as-is
-        }
+        const imgRes = await fetch(characterUrl);
+        if (!imgRes.ok) throw new Error('Could not prepare the generated character image.');
+        const cblob = await imgRes.blob();
+        const ext = cblob.type.includes('png') ? 'png' : 'jpg';
+        const p2 = \`\${user.id}/\${Date.now()}-character.\${ext}\`;
+        const { error: up2 } = await supabase.storage.from('pet-characters').upload(p2, cblob, { contentType: cblob.type, upsert: false });
+        if (up2) throw new Error(up2.message);
+        const { data: publicImage } = supabase.storage.from('pet-characters').getPublicUrl(p2);
+        characterUrlSaved = publicImage.publicUrl;
       }
 
       const { data: pet, error } = await supabase
