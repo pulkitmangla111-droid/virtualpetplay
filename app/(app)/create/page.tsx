@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/lib/supabase/auth-provider';
@@ -28,7 +27,6 @@ const DAILY_GENERATION_LIMIT = 10;
 export default function CreatePetPage() {
   const { user, profile, refreshProfile } = useAuth();
   const supabase = createClient();
-  const router = useRouter();
 
   const [step, setStep] = useState(1);
   const [photo, setPhoto] = useState<string | null>(null);
@@ -109,7 +107,7 @@ export default function CreatePetPage() {
         const blob = await dataUrlToBlob(photo);
         const ext = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg';
         const p1 = `${user.id}/${Date.now()}-original.${ext}`;
-        const { error: up1 } = await supabase.storage.from('pet-photos').upload(p1, blob, { contentType: blob.type });
+        const { error: up1 } = await supabase.storage.from('pet-originals').upload(p1, blob, { contentType: blob.type, upsert: false });
         if (up1) throw new Error(up1.message);
         photoUrl = p1;
       }
@@ -121,8 +119,13 @@ export default function CreatePetPage() {
             const cblob = await imgRes.blob();
             const ext = cblob.type.includes('png') ? 'png' : 'jpg';
             const p2 = `${user.id}/${Date.now()}-character.${ext}`;
-            const { error: up2 } = await supabase.storage.from('pet-characters').upload(p2, cblob, { contentType: cblob.type });
-            if (!up2) characterUrlSaved = p2;
+            const { error: up2 } = await supabase.storage.from('pet-characters').upload(p2, cblob, { contentType: cblob.type, upsert: false });
+            if (!up2) {
+              const { data: publicImage } = supabase.storage.from('pet-characters').getPublicUrl(p2);
+              characterUrlSaved = publicImage.publicUrl;
+            } else {
+              throw new Error(up2.message);
+            }
           }
         } catch {
           // keep remote url as-is
@@ -149,10 +152,30 @@ export default function CreatePetPage() {
       if (error) throw error;
 
       if (photoUrl) {
-        await supabase.from('pet_images').insert({ pet_id: pet.id, kind: 'original', storage_path: photoUrl });
+        const photoBlob = await dataUrlToBlob(photo!);
+        const { error: imageError } = await supabase.from('pet_images').insert({
+          pet_id: pet.id, kind: 'original', storage_path: photoUrl,
+          mime: photoBlob.type || 'image/jpeg', bytes: photoBlob.size,
+        });
+        if (imageError) throw imageError;
       }
       if (characterUrl) {
-        await supabase.from('ai_generations').insert({ pet_id: pet.id, style, status: characterUrl ? 'succeeded' : 'pending', photo_path: photoUrl ?? undefined });
+        const { error: generationError } = await supabase.from('ai_generations').insert({
+          pet_id: pet.id,
+          style: style === 'realistic' ? 'realistic_3d' : style === 'game3d' ? 'game_3d' : style,
+          status: 'succeeded',
+          photo_path: photoUrl,
+          result_path: characterUrlSaved,
+          model: 'gpt-image-1',
+        });
+        if (generationError) throw generationError;
+        if (characterUrlSaved) {
+          const { error: generatedImageError } = await supabase.from('pet_images').insert({
+            pet_id: pet.id, kind: 'generated', storage_path: characterUrlSaved,
+            mime: 'image/png', bytes: 0,
+          });
+          if (generatedImageError) throw generatedImageError;
+        }
       }
 
       await refreshProfile();
